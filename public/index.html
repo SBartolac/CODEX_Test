@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DICOM Field Renamer</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Local utility</p>
+          <h1>DICOM Field Renamer</h1>
+          <p class="lede">
+            Point this local web interface at a folder of DICOM files, preview the field IDs
+            found in each file, then copy or rename them as <code>T0.1.dcm</code>,
+            <code>T0.2.dcm</code>, and so on.
+          </p>
+        </div>
+        <div class="badge">Runs on your machine</div>
+      </section>
+
+      <section class="card">
+        <form id="renamer-form">
+          <label class="field full">
+            <span>DICOM folder path</span>
+            <input id="folderPath" name="folderPath" type="text" placeholder="/path/to/folder/of/dicoms" required>
+            <small>Browsers cannot directly rename arbitrary folders, so paste a local folder path that the server can access.</small>
+          </label>
+
+          <div class="grid">
+            <label class="field">
+              <span>Action</span>
+              <select id="outputMode" name="outputMode">
+                <option value="copy" selected>Copy to a new subfolder</option>
+                <option value="rename">Rename files in place</option>
+              </select>
+            </label>
+
+            <label class="field" id="copySubfolderField">
+              <span>Copy subfolder</span>
+              <input id="copySubfolder" name="copySubfolder" type="text" value="renamed_dicoms">
+            </label>
+          </div>
+
+          <div class="grid">
+            <label class="field">
+              <span>Preferred DICOM tag</span>
+              <input id="preferredTag" name="preferredTag" type="text" value="300A00C2">
+              <small>Default is Beam Name / Field ID <code>(300A,00C2)</code>. Leave as-is unless your files use another tag.</small>
+            </label>
+
+            <label class="check">
+              <input id="recursive" name="recursive" type="checkbox">
+              <span>Include subfolders</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="scanButton">Preview changes</button>
+            <button type="submit" id="applyButton" disabled>Apply selected action</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card results-card" aria-live="polite">
+        <div class="results-header">
+          <div>
+            <h2>Preview</h2>
+            <p id="summary">No folder scanned yet.</p>
+          </div>
+          <button type="button" id="clearButton" class="secondary">Clear</button>
+        </div>
+        <div id="message" class="message" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Field ID</th>
+                <th>Source file</th>
+                <th>New file</th>
+                <th>DICOM tag</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr><td colspan="5" class="empty">Preview results will appear here.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
